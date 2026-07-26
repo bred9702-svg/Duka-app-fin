@@ -110,6 +110,11 @@ body {
   overscroll-behavior-x: none;
 }
 
+html.welcome-system-background,
+html.welcome-system-background body {
+  background: #F0A93D;
+}
+
 img,
 svg,
 canvas,
