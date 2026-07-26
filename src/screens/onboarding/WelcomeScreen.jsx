@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Icon from '../../components/ui/Icon'
 import FadeIn from '../../components/animation/FadeIn'
@@ -5,6 +6,19 @@ import dukwiseLogo from '../../../assets/branding/dukwise-logo-master.png'
 
 export default function WelcomeScreen() {
   const navigate = useNavigate()
+
+  useEffect(() => {
+    const themeColor = document.querySelector('meta[name="theme-color"]')
+    const previousThemeColor = themeColor?.getAttribute('content') || '#0B0905'
+
+    document.documentElement.classList.add('welcome-system-background')
+    themeColor?.setAttribute('content', '#F0A93D')
+
+    return () => {
+      document.documentElement.classList.remove('welcome-system-background')
+      themeColor?.setAttribute('content', previousThemeColor)
+    }
+  }, [])
 
   const benefits = [
     { icon: 'package', text: "Know what to restock and what isn't moving" },
