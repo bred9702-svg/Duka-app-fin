@@ -89,6 +89,8 @@ html,
 body,
 #root {
   height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
@@ -235,12 +237,16 @@ button:active { transform: scale(0.97); }
 [data-platform="standalone"] #root {
   width: 100%;
   max-width: none;
+  height: 100%;
+  min-height: 100dvh;
 }
 
 [data-platform="native"] body,
 [data-platform="standalone"] body {
   display: block;
   padding: 0;
+  height: 100%;
+  min-height: 100dvh;
   overflow: hidden;
 }
 
@@ -250,10 +256,23 @@ button:active { transform: scale(0.97); }
   max-width: none;
   height: 100vh;
   height: 100dvh;
+  min-height: 100dvh;
   margin: 0;
   border: 0;
   border-radius: 0;
   box-shadow: none;
+}
+
+.welcome-screen {
+  min-height: 100%;
+  padding: 38px 24px 28px;
+}
+
+[data-platform="native"] .welcome-screen,
+[data-platform="standalone"] .welcome-screen {
+  min-height: 100dvh;
+  padding-top: calc(28px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
 }
 
 /* Continuous blur animations are expensive in Android WebView, especially

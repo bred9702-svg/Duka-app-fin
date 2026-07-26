@@ -35,18 +35,19 @@ export default function WelcomeScreen() {
 
   return (
     <div
+      className="welcome-screen"
       style={{
-        flex: 1, width: '100%', padding: '38px 24px 28px',
+        flex: 1, width: '100%',
         display: 'flex', flexDirection: 'column',
         background: 'var(--bg-deep)', position: 'relative',
-        overflowX: 'hidden', overflowY: 'auto', minHeight: 0,
+        overflowX: 'hidden', overflowY: 'auto',
       }}
     >
       <div
         aria-hidden="true"
         style={{
-          position: 'absolute', inset: '0 0 auto', height: '38%',
-          background: 'linear-gradient(180deg, rgba(240,169,61,0.42) 0%, rgba(112,69,22,0.24) 42%, rgba(15,17,23,0) 100%)',
+          position: 'absolute', inset: '0 0 auto', height: '42%',
+          background: 'linear-gradient(180deg, rgba(240,169,61,0.96) 0%, rgba(240,169,61,0.78) 18%, rgba(124,73,21,0.52) 55%, rgba(18,15,10,0) 100%)',
           pointerEvents: 'none',
         }}
       />
@@ -73,13 +74,32 @@ export default function WelcomeScreen() {
         </FadeIn>
 
         <FadeIn delay={120} duration={320} y={14}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 28 }}>
-            {benefits.map((f) => (
-              <div key={f.text} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 7, textAlign: 'center' }}>
-                <div style={{ width: 32, height: 32, borderRadius: 10, background: 'rgba(240,169,61,.16)', border: '1px solid rgba(240,169,61,.12)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', width: '100%', maxWidth: 310, margin: '28px auto 0' }}>
+            {benefits.map((f, index) => (
+              <div
+                key={f.text}
+                style={{
+                  position: 'relative', minHeight: 54,
+                  display: 'grid', gridTemplateColumns: '36px minmax(0, 1fr)',
+                  alignItems: 'start', gap: 12,
+                }}
+              >
+                {index < benefits.length - 1 && (
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute', left: 17, top: 34, bottom: 0,
+                      width: 2, borderRadius: 2,
+                      background: 'linear-gradient(180deg, rgba(240,169,61,.62), rgba(240,169,61,.18))',
+                    }}
+                  />
+                )}
+                <div style={{ width: 36, height: 36, borderRadius: 11, background: 'rgba(240,169,61,.16)', border: '1px solid rgba(240,169,61,.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', zIndex: 1 }}>
                   <Icon name={f.icon} size={14} color="#F0A93D" />
                 </div>
-                <span style={{ fontSize: 11.5, lineHeight: 1.35, color: 'var(--text-mid)', maxWidth: 270 }}>{f.text}</span>
+                <span style={{ fontSize: 11.5, lineHeight: 1.4, color: 'var(--text-mid)', textAlign: 'left', paddingTop: 9 }}>
+                  {f.text}
+                </span>
               </div>
             ))}
           </div>
